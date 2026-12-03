@@ -1,0 +1,143 @@
+﻿@model IEnumerable<InstructorSystem.Models.Instructor>
+
+@{
+    ViewData["Title"] = "Instructor Dashboard";
+    ViewData["HideNavigation"] = true;
+    var instructors = Model.ToList();
+}
+
+<div class="dashboard-shell">
+    <aside class="dashboard-sidebar">
+        <div class="sidebar-brand">
+            <span class="sidebar-logo">IS</span>
+            <span>Instructor<br />System</span>
+        </div>
+
+        <p class="sidebar-section-title">WORKSPACE</p>
+
+        <nav class="sidebar-navigation" aria-label="Workspace navigation">
+            <a asp-controller="Home" asp-action="Index" class="sidebar-link">
+                <span class="sidebar-icon">⌂</span>
+                <span>Overview</span>
+            </a>
+            <a asp-controller="Instructor" asp-action="Dashboard" class="sidebar-link">
+                <span class="sidebar-icon">▦</span>
+                <span>Dashboard</span>
+            </a>
+            <a asp-controller="Instructor" asp-action="Dashboard" class="sidebar-link active">
+                <span class="sidebar-icon">◉</span>
+                <span>Instructors</span>
+            </a>
+        </nav>
+
+        <form asp-controller="Instructor" asp-action="Logout" method="post" class="sidebar-logout-form">
+            @Html.AntiForgeryToken()
+            <button type="submit" class="sidebar-link sidebar-logout">
+                <span class="sidebar-icon">↪</span>
+                <span>Logout</span>
+            </button>
+        </form>
+    </aside>
+
+    <main class="dashboard-content">
+        <div class="record-dashboard">
+            <div class="record-dashboard-header">
+                <div>
+                    <p class="record-eyebrow">RECORD MANAGEMENT</p>
+                    <h1>Instructors</h1>
+                </div>
+
+                <a asp-controller="Instructor" asp-action="Add" class="add-instructor-button">
+                    <span aria-hidden="true">+</span> Add Instructor
+                </a>
+            </div>
+
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="dashboard-welcome" role="status">
+                    @TempData["SuccessMessage"]
+                    <button type="button" class="welcome-dismiss" aria-label="Dismiss">&times;</button>
+                </div>
+            }
+            else
+            {
+                <div class="dashboard-welcome" role="status">
+                    Welcome back, Shaun!
+                    <button type="button" class="welcome-dismiss" aria-label="Dismiss">&times;</button>
+                </div>
+            }
+
+            <section class="instructor-record-panel">
+                <div class="instructor-table-scroll">
+                    <table class="record-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>NAME</th>
+                                <th>ADDRESS</th>
+                                <th>GENDER</th>
+                                <th>AGE</th>
+                                <th>BACHELOR DEGREE</th>
+                                <th>DESIGNATION</th>
+                                <th>MAJORSHIP</th>
+                                <th>EMAIL</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (!instructors.Any())
+                            {
+                                <tr>
+                                    <td colspan="10" class="no-instructors">No instructors found. Add an instructor to get started.</td>
+                                </tr>
+                            }
+                            else
+                            {
+                                @foreach (var instructor in instructors)
+                                {
+                                    <tr>
+                                        <td>@instructor.InstructorId</td>
+                                        <td>@instructor.FirstName @instructor.LastName</td>
+                                        <td>@instructor.Address</td>
+                                        <td>@instructor.Gender</td>
+                                        <td>@instructor.Age</td>
+                                        <td>@instructor.BachelorDegree</td>
+                                        <td>@instructor.Designation</td>
+                                        <td>@instructor.Majorship</td>
+                                        <td>@instructor.Email</td>
+                                        <td>
+                                            <a asp-controller="Instructor"
+                                               asp-action="Edit"
+                                               asp-route-id="@instructor.InstructorId"
+                                               class="record-action">Edit</a>
+
+                                            <form asp-controller="Instructor"
+                                                  asp-action="Delete"
+                                                  asp-route-id="@instructor.InstructorId"
+                                                  method="post"
+                                                  style="display:inline"
+                                                  onsubmit="return confirm('Delete this instructor?');">
+                                                @Html.AntiForgeryToken()
+                                                <button type="submit" class="record-action delete-action">
+                                                    Delete
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+</div>
+
+@section Scripts {
+    <script>
+        document.querySelector('.welcome-dismiss')?.addEventListener('click', function () {
+            this.closest('.dashboard-welcome').remove();
+        });
+    </script>
+}

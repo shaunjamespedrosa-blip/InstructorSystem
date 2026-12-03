@@ -1,0 +1,55 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - InstructorSystem</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+
+<body>
+    @if (!(ViewData["HideNavigation"] as bool? ?? false))
+    {
+        <header>
+            <nav class="navbar navbar-expand-sm navbar-dark bg-dark">
+                <div class="container">
+                    <a class="navbar-brand"
+                       asp-controller="Instructor"
+                       asp-action="Login">
+                        InstructorSystem
+                    </a>
+
+                    <div>
+                        <a class="nav-link text-white d-inline"
+                           asp-controller="Instructor"
+                           asp-action="Login">Login</a>
+
+                        <a class="nav-link text-white d-inline"
+                           asp-controller="Instructor"
+                           asp-action="Register">Register</a>
+
+                        <a class="nav-link text-white d-inline"
+                           asp-controller="Course"
+                           asp-action="Index">Courses</a>
+                    </div>
+                </div>
+            </nav>
+        </header>
+    }
+
+    <div class="@(ViewData["HideNavigation"] as bool? ?? false ? "login-layout" : "container mt-4")">
+        <main role="main">
+            @RenderBody()
+        </main>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

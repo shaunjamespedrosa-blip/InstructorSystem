@@ -1,0 +1,94 @@
+@model InstructorSystem.Models.InstructorEditModel
+
+@{
+    ViewData["Title"] = "Edit Instructor";
+    ViewData["HideNavigation"] = true;
+}
+
+<div class="add-instructor-page">
+    <div class="add-instructor-content">
+        <p class="add-instructor-eyebrow">DIRECTORY / EDIT RECORD</p>
+        <h1>Edit instructor</h1>
+
+        <form asp-controller="Instructor" asp-action="Edit" method="post" class="add-instructor-form">
+            @Html.AntiForgeryToken()
+
+            <div asp-validation-summary="All" class="add-form-validation"></div>
+
+            <div class="add-form-grid">
+                <div class="add-form-group add-form-wide">
+                    <label asp-for="InstructorId">Instructor ID</label>
+                    <input asp-for="InstructorId" class="add-form-control" readonly />
+                </div>
+
+                <div class="add-form-group add-form-wide">
+                    <label asp-for="FirstName">First name</label>
+                    <input asp-for="FirstName" class="add-form-control" />
+                    <span asp-validation-for="FirstName" class="add-form-error"></span>
+                </div>
+
+                <div class="add-form-group add-form-wide">
+                    <label asp-for="LastName">Last name</label>
+                    <input asp-for="LastName" class="add-form-control" />
+                    <span asp-validation-for="LastName" class="add-form-error"></span>
+                </div>
+
+                <div class="add-form-group">
+                    <label asp-for="Age">Age</label>
+                    <input asp-for="Age" type="number" min="18" max="100" class="add-form-control" />
+                    <span asp-validation-for="Age" class="add-form-error"></span>
+                </div>
+
+                <div class="add-form-group add-form-wide">
+                    <label asp-for="Address">Address</label>
+                    <textarea asp-for="Address" class="add-form-control add-form-textarea"></textarea>
+                    <span asp-validation-for="Address" class="add-form-error"></span>
+                </div>
+
+                <div class="add-form-group">
+                    <label asp-for="Gender">Gender</label>
+                    <select asp-for="Gender" class="add-form-control">
+                        <option value="">-- Select Gender --</option>
+                        <option value="Female">Female</option>
+                        <option value="Male">Male</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="add-form-group">
+                    <label asp-for="ContactNumber">Contact number</label>
+                    <input asp-for="ContactNumber" class="add-form-control" autocomplete="tel" />
+                </div>
+
+                <div class="add-form-group">
+                    <label asp-for="Designation">Designation</label>
+                    <input asp-for="Designation" class="add-form-control" />
+                </div>
+
+                <div class="add-form-group">
+                    <label asp-for="BachelorDegree">Bachelor degree</label>
+                    <input asp-for="BachelorDegree" class="add-form-control" />
+                </div>
+
+                <div class="add-form-group">
+                    <label asp-for="Majorship">Majorship</label>
+                    <input asp-for="Majorship" class="add-form-control" />
+                </div>
+
+                <div class="add-form-group">
+                    <label asp-for="Email">E-mail address</label>
+                    <input asp-for="Email" type="email" class="add-form-control" autocomplete="email" />
+                    <span asp-validation-for="Email" class="add-form-error"></span>
+                </div>
+
+            </div>
+
+            <button type="submit" class="add-save-button">Save</button>
+            <a asp-controller="Instructor" asp-action="Dashboard" class="add-cancel-button">Cancel</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

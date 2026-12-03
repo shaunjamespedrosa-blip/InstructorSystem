@@ -1,0 +1,49 @@
+﻿@model IEnumerable<InstructorSystem.Models.Course>
+
+@{
+    ViewData["Title"] = "Course List";
+}
+
+<h2>Course List</h2>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["SuccessMessage"]
+    </div>
+}
+
+<a asp-action="Create" class="btn btn-primary mb-3">Add New Course</a>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Course Code</th>
+            <th>Course Name</th>
+            <th>Units</th>
+            <th>Schedule</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var course in Model)
+        {
+            <tr>
+                <td>@course.CourseCode</td>
+                <td>@course.CourseName</td>
+                <td>@course.Units</td>
+                <td>@course.Schedule</td>
+                <td>
+                    <a asp-action="Edit"
+                       asp-route-id="@course.Id"
+                       class="btn btn-warning btn-sm">Edit</a>
+
+                    <a asp-action="Delete"
+                       asp-route-id="@course.Id"
+                       class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

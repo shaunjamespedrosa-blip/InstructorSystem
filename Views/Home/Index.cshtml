@@ -1,0 +1,57 @@
+﻿@{
+    ViewData["Title"] = "Overview";
+    ViewData["HideNavigation"] = true;
+}
+
+<div class="dashboard-shell">
+    <aside class="dashboard-sidebar">
+        <div class="sidebar-brand">
+            <span class="sidebar-logo">IS</span>
+            <span>Instructor<br />System</span>
+        </div>
+
+        <p class="sidebar-section-title">WORKSPACE</p>
+
+        <nav class="sidebar-navigation" aria-label="Workspace navigation">
+            <a asp-controller="Home" asp-action="Index" class="sidebar-link active">
+                <span class="sidebar-icon">⌂</span>
+                <span>Overview</span>
+            </a>
+            <a asp-controller="Instructor" asp-action="Dashboard" class="sidebar-link">
+                <span class="sidebar-icon">▦</span>
+                <span>Dashboard</span>
+            </a>
+            <a asp-controller="Instructor" asp-action="Dashboard" class="sidebar-link">
+                <span class="sidebar-icon">◉</span>
+                <span>Instructors</span>
+            </a>
+        </nav>
+    </aside>
+
+    <main class="dashboard-content">
+        <div class="overview-page">
+            <p class="record-eyebrow">WELCOME</p>
+            <h1>Instructor Information System</h1>
+            <p class="overview-introduction">
+                Manage instructor records, academic information, and contact details in one place.
+            </p>
+
+            <div class="overview-cards">
+                <section class="overview-card">
+                    <span class="overview-card-icon">◉</span>
+                    <h2>Instructor Records</h2>
+                    <p>View and manage instructor profiles, designations, and areas of specialization.</p>
+                    <a asp-controller="Instructor" asp-action="Dashboard" class="overview-link">View instructors</a>
+                </section>
+
+                <section class="overview-card">
+                    <span class="overview-card-icon">+</span>
+                    <h2>Add an Instructor</h2>
+                    <p>Create a new instructor record with personal, academic, and login information.</p>
+                    <a asp-controller="Instructor" asp-action="Add" class="overview-link">Add instructor</a>
+                </section>
+
+            </div>
+        </div>
+    </main>
+</div>
